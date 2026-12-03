@@ -3,6 +3,297 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillGate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a demo for a construction firm's owner and accountant, calm and exact
+   IDEA a Thai tax invoice on carbon paper that gets stamped "รับ" or "ส่งตรวจ" by the four rules
+   PICTURE the live invoice slip with four rule stamps and one large verdict stamp, then the month as 78 slips
+   COLOUR white paper, black ink, stamp blue #1f4fd1 for accepted, stamp red #cf2e2e for review
+   TYPE IBM Plex Sans Thai 700 for titles and figures + Sarabun for text
+   LAYOUT inputs left, invoice slip right on a laptop; stacked title, slip, inputs on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#eceef1);--mute:light-dark(#5b6068,#a4a9b1);--line:light-dark(#d9dce1,#30343a);--paper:light-dark(#ffffff,#1b1e22);--panel:light-dark(#f3f4f6,#1a1d21);--ok:light-dark(#1f4fd1,#7aa2ff);--no:light-dark(#cf2e2e,#ff7a73);--band:light-dark(#16181b,#0b0c0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.fig-n,.stamp{font-family:"IBM Plex Sans Thai",Sarabun,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#f5f6f8}
+.lang{display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px}.lang button{min-height:36px;padding:4px 12px;background:transparent;color:#f5f6f8;border-color:#5b6068}.lang button[aria-pressed=true]{background:#f5f6f8;color:#16181b}
+.brand{font:700 18px "IBM Plex Sans Thai",sans-serif;color:#9ec0ff;margin-bottom:8px}.brand span{font-weight:400;color:#c9ccd2}
+header h1{font-size:clamp(30px,4.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;max-width:62ch;color:#c9ccd2}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:14px 28px;margin-top:22px}
+.fig-n{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.1;white-space:nowrap}
+.figs small{color:#b9bdc4;font-size:14px}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0 0 20px;max-width:70ch}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input{width:100%;font:16px/1.3 Sarabun,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+input:focus,button:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--ok) 45%,transparent);outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+button,select{font:15px Sarabun,sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.items{width:100%;border-collapse:collapse;margin-top:6px}
+.items td{padding:4px 0}.items td+td{padding-left:8px}
+.items input{padding:8px 10px}
+.x{min-height:40px;padding:4px 10px}
+.slip{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:22px 22px 26px;box-shadow:0 1px 0 var(--line),6px 8px 0 color-mix(in srgb,var(--ok) 10%,transparent);font-size:15px}
+.slip h3{margin:0;font:700 18px "IBM Plex Sans Thai",sans-serif;text-align:center}
+.slip .sub{text-align:center;color:var(--mute);font-size:13px;margin-bottom:12px}
+.slip table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.slip th,.slip td{border-bottom:1px dashed var(--line);padding:6px 4px;text-align:left}
+.slip td.n,.slip th.n{text-align:right;white-space:nowrap}
+.slip tfoot td{border:0;padding-top:4px}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:8px}
+.rules{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px}
+.rules li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 10px;border-radius:6px;background:var(--panel)}
+.rules b{font-family:"IBM Plex Sans Thai",sans-serif}
+.tag{font-weight:700;font-size:14px;white-space:nowrap}
+.pass{color:var(--ok)}.fail{color:var(--no)}
+.why{font-size:13px;color:var(--mute)}
+.stamp{position:absolute;right:18px;top:14px;transform:rotate(-8deg);border:3px solid currentColor;border-radius:8px;padding:4px 12px;font-weight:700;font-size:clamp(18px,2.4vw,24px);letter-spacing:.02em;opacity:.9;background:color-mix(in srgb,var(--paper) 70%,transparent)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.month{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.t{aspect-ratio:3/4;border-radius:3px;border:1.5px solid var(--no);background:color-mix(in srgb,var(--no) 10%,var(--paper));position:relative;font-size:11px;display:flex;align-items:flex-end;justify-content:center;color:var(--mute)}
+.t.a{border-color:var(--ok);background:var(--ok);color:#fff}
+.t.nt::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#f3a712}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:12px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:14px;height:18px;border-radius:2px;border:1.5px solid var(--no);background:color-mix(in srgb,var(--no) 10%,var(--paper))}
+.sw.a{border-color:var(--ok);background:var(--ok)}
+.dot{width:9px;height:9px;border-radius:50%;background:#f3a712}
+.stat{display:grid;gap:12px}
+.stat div{border-top:1px solid var(--line);padding-top:10px}
+.stat .fig-n{font-size:clamp(26px,3vw,34px)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:20px;counter-reset:s;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--ink);padding-top:10px}
+.steps li b{display:block;font-family:"IBM Plex Sans Thai",sans-serif;font-size:18px;margin-bottom:4px}
+.limits{columns:2 22em;column-gap:32px;padding-left:1.2em}
+.limits li{margin-bottom:8px;break-inside:avoid}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:860px){.tool,.month{grid-template-columns:minmax(0,1fr)}.slipcol{order:-1}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(8,minmax(0,1fr))}.row2{grid-template-columns:minmax(0,1fr)}.stamp{position:static;display:inline-block;margin:0 0 12px;transform:rotate(-4deg)}}
+@media(prefers-reduced-motion:no-preference){.stamp{transition:transform .25s ease}.stamp.hit{transform:rotate(-8deg) scale(1.08)}}@media(prefers-reduced-motion:no-preference) and (max-width:520px){.stamp.hit{transform:rotate(-4deg) scale(1.05)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="lang" role="group" aria-label="Language"><button type="button" data-l="th" aria-pressed="true">ไทย</button><button type="button" data-l="en" aria-pressed="false">English</button></div>
+<div class="brand">BillGate <span data-i="tag"></span></div>
+<h1 data-i="h1"></h1>
+<p data-i="intro"></p>
+<div class="figs">
+<div><div class="fig-n" data-i="f1"></div><small data-i="f1s"></small></div>
+<div><div class="fig-n">45–76%</div><small data-i="f2s"></small></div>
+<div><div class="fig-n" data-i="f3"></div><small data-i="f3s"></small></div>
+<div><div class="fig-n">4.7%</div><small data-i="f4s"></small></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2 data-i="tryh"></h2>
+<p class="lead" data-i="tryp"></p>
+<div class="tool">
+<form class="panel" id="f" autocomplete="off">
+<div class="presets" role="group">
+<button type="button" data-p="0" aria-pressed="true" data-i="p0"></button>
+<button type="button" data-p="1" aria-pressed="false" data-i="p1"></button>
+<button type="button" data-p="2" aria-pressed="false" data-i="p2"></button>
+<button type="button" data-p="3" aria-pressed="false" data-i="p3"></button>
+</div>
+<label for="tid" data-i="ltid"></label>
+<input id="tid" inputmode="numeric" maxlength="17">
+<div class="row2">
+<div><label for="dt" data-i="ldt"></label><input id="dt"></div>
+<div><label for="tot" data-i="ltot"></label><input id="tot" inputmode="decimal"></div>
+</div>
+<div class="row2">
+<div><label for="vat" data-i="lvat"></label><input id="vat" inputmode="decimal"></div>
+<div><label for="net" data-i="lnet"></label><input id="net" disabled></div>
+</div>
+<label data-i="litems"></label>
+<table class="items"><tbody id="rows"></tbody></table>
+<button type="button" id="add" data-i="add"></button>
+<p class="note" data-i="fict"></p>
+</form>
+<div class="slipcol">
+<div class="slip" id="slip" aria-live="polite"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2 data-i="mh"></h2>
+<p class="lead" data-i="mp"></p>
+<label for="rd" data-i="lrd"></label>
+<select id="rd"></select>
+<div class="month" style="margin-top:16px">
+<div>
+<div class="grid" id="grid" role="img"></div>
+<div class="legend"><span><i class="sw a"></i><span data-i="lg1"></span></span><span><i class="sw"></i><span data-i="lg2"></span></span><span><i class="dot"></i><span data-i="lg3"></span></span></div>
+</div>
+<div class="stat" id="stat"></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 data-i="useh"></h2>
+<ol class="steps">
+<li><b data-i="s1h"></b><span data-i="s1"></span></li>
+<li><b data-i="s2h"></b><span data-i="s2"></span></li>
+<li><b data-i="s3h"></b><span data-i="s3"></span></li>
+<li><b data-i="s4h"></b><span data-i="s4"></span></li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="wrap" data-i="foot"></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T={
+th:{title:'BillGate: ด่านตรวจบิลภาษีซื้อ',tag:'ด่านตรวจบิลภาษีซื้อ',h1:'บิลที่ผ่านกฎบัญชีครบ 4 ข้อ ยอดเงินถูกทุกใบ',
+intro:'เดโมระบบอ่านใบกำกับภาษีซื้อแล้วตรวจด้วยกฎบัญชี บิลที่ผ่านลงรายงานภาษีซื้อได้เลย บิลที่ไม่ผ่านส่งให้พนักงานตรวจ ตัวเลขด้านล่างมาจากบิลจริงของบริษัท 78 ใบ เดือนตุลาคม 2569',
+f1:'0 ใบ',f1s:'บิลที่ระบบรับแต่ยอดเงินผิด',f2s:'บิลที่รับอัตโนมัติได้ แล้วแต่เครื่องอ่าน',f3:'120–180 วิ',f3s:'เวลาคีย์ต่อใบที่ประหยัดได้',f4s:'แถวในรายงานคีย์มือที่ผิด',
+tryh:'ลองตรวจบิลหนึ่งใบ',tryp:'แก้ตัวเลขทางซ้ายแล้วดูว่ากฎข้อไหนจับได้ ลองเปลี่ยนยอดรายการ 1 บาท หรือเลขผู้เสียภาษี 1 หลัก',
+p0:'บิลปกติ',p1:'รายการพิมพ์ผิด 1 บาท',p2:'เลขภาษีผิด 1 หลัก',p3:'VAT ไม่ตรง',
+ltid:'เลขประจำตัวผู้เสียภาษีของผู้ขาย (13 หลัก)',ldt:'วันที่ (วว/ดด/ปปปป พ.ศ.)',ltot:'ยอดรวมทั้งสิ้น (บาท)',lvat:'ภาษีมูลค่าเพิ่ม 7% (บาท)',lnet:'มูลค่าก่อน VAT (ระบบคำนวณ)',litems:'รายการสินค้า (จำนวนเงินแต่ละแถว)',add:'เพิ่มรายการ',fict:'ข้อมูลในช่องนี้เป็นบิลสมมติ ไม่ใช่บิลของบริษัท',
+inv:'ใบกำกับภาษี',shop:'ร้านวัสดุก่อสร้างตัวอย่าง (สมมติ)',taxid:'เลขผู้เสียภาษี',date:'วันที่',item:'รายการ',amt:'จำนวนเงิน',net:'มูลค่าก่อน VAT',vat:'ภาษีมูลค่าเพิ่ม 7%',tot:'ยอดรวมทั้งสิ้น',
+acc:'รับอัตโนมัติ',rev:'ส่งให้คนตรวจ',pass:'ผ่าน',fail:'ไม่ผ่าน',
+r1:'เลขผู้เสียภาษีผ่าน checksum หลักที่ 13',r1w:'หลักสุดท้ายไม่ตรงกับที่คำนวณจาก 12 หลักแรก',
+r2:'VAT = 7/107 ของยอดรวม (ต่างได้ไม่เกิน 0.06 บาท)',r2w:v=>'ควรเป็น '+v+' บาท',r2n:'ใส่ยอดรวม',
+r3:'วันที่ถูกต้อง (พ.ศ.)',r3w:'รูปแบบ วว/ดด/ปปปป ปี 2568–2570',
+r4:'ยอดรายการรวมกัน = ยอดรวม หรือ มูลค่าก่อน VAT',r4w:v=>'ยอดรายการรวม '+v+' บาท',
+itemname:'รายการ',del:'ลบ',
+items:[['ปูนซีเมนต์ 10 ถุง'],['ท่อ PVC 4 เส้น']],
+mh:'เดือนตุลาคม 2569: 78 ใบ',mp:'หนึ่งช่องคือหนึ่งบิล เลือกเครื่องอ่านเพื่อดูว่าระบบรับใบไหนอัตโนมัติ ทุกใบที่รับ ยอดเงินตรงกับบิลจริง',lrd:'เครื่องอ่าน',
+opts:['PaddleOCR (CPU ในเครื่อง)','Typhoon OCR 1.5 (API)','Typhoon OCR 2 (GPU ในเครื่อง)','PaddleOCR + Typhoon API','PaddleOCR + Typhoon ในเครื่อง','Tesseract (เทียบ)'],
+lg1:'รับอัตโนมัติ',lg2:'ส่งให้คนตรวจ',lg3:'เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี"',bill:'บิล',
+st1:(n,p)=>[n+' จาก 78 ใบ','รับอัตโนมัติ ('+p+'%)'],st2:b=>[b+' ใบ','ที่รับแต่ยอดเงินผิด'],st3:(a,b)=>[a+'–'+b+' นาที','เวลาคีย์ที่ประหยัดในเดือนนี้ (120–180 วินาทีต่อใบ)'],st4:n=>[n+' ใบ','เอกสาร "ไม่ใช่ใบกำกับภาษี" ที่หลุดผ่าน ต้องมีขั้นตรวจชื่อเอกสาร'],
+useh:'ใช้งานจริงในบริษัท 4 ขั้น',s1h:'สแกนบิล',s1:'สแกนบิลของเดือนด้วยเครื่องสแกน ไม่ถ่ายด้วยมือถือ เพราะภาพจากมือถือผ่านกฎน้อยกว่ามาก',
+s2h:'ให้ระบบอ่านและตรวจ',s2:'PaddleOCR อ่านบนเครื่องในบริษัท จะใช้ Typhoon OCR ช่วยด้วยก็ได้ บิลที่ผ่านกฎครบลงรายงานได้เลย',
+s3h:'พนักงานตรวจที่เหลือ',s3:'บิลที่ไม่ผ่านขึ้นในตารางตรวจ พร้อมบอกว่าไม่ผ่านข้อไหน พนักงานแก้ค่าและใส่ไซต์งาน',
+s4h:'เทียบก่อนยื่น',s4:'เทียบรายงานกับเดือนก่อน ๆ เพื่อหาบิลซ้ำ แล้วนักบัญชีตรวจรับรองก่อนยื่นภาษี',
+limh:'สิ่งที่ระบบยังไม่ทำ',l1:'ไม่ตรวจรหัสสินค้า จำนวน และชื่อเอกสาร เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" ยังหลุดผ่านได้ ควรสุ่มตรวจ',
+l2:'บิลที่รับอัตโนมัติส่วนใหญ่เป็นบิลเล็ก คิดเป็นมูลค่าได้ 22–45% บิลใหญ่ส่วนมากยังต้องให้คนตรวจ',l3:'บิลถ่ายด้วยมือถือจริง 31 ใบ รับได้ 8 ใบหลังปรับภาพ',
+l4:'ผลมาจากบริษัทเดียว ใช้กับบริษัทอื่นควรทดลองก่อน และกฎวันที่ต้องปรับเมื่อรูปแบบบิลเปลี่ยน',
+foot:'หน้านี้แสดงผลที่บันทึกไว้จากการทดลอง ไม่ได้อ่านบิลใหม่ การอ่านบิลจริงใช้แอปบนเครื่องในบริษัท (RUN_DEMO.bat) ซึ่งเก็บข้อมูลไว้ในบริษัท'},
+en:{title:'BillGate: purchase invoice gate',tag:'purchase tax invoice gate',h1:'Invoices that pass all four accounting rules had correct amounts, every one',
+intro:'A demo that reads purchase tax invoices and checks them with accounting rules. Invoices that pass go straight into the purchase-tax report; the rest go to a person. The figures below come from 78 real invoices of the company, October 2026.',
+f1:'0',f1s:'accepted invoices with a wrong amount',f2s:'invoices accepted automatically, by reader',f3:'120–180 s',f3s:'keying time saved per invoice',f4s:'rows wrong in the hand-keyed report',
+tryh:'Check one invoice',tryp:'Change a number on the left and see which rule catches it. Try changing an item by 1 baht, or one digit of the tax ID.',
+p0:'Normal invoice',p1:'Item off by 1 baht',p2:'Tax ID off by one digit',p3:'VAT does not match',
+ltid:'Supplier tax ID (13 digits)',ldt:'Date (dd/mm/yyyy, Buddhist Era)',ltot:'Total (baht)',lvat:'VAT 7% (baht)',lnet:'Net amount (calculated)',litems:'Line items (amount per row)',add:'Add item',fict:'This is a fictional invoice, not one of the company\'s.',
+inv:'Tax invoice',shop:'Example building-supply shop (fictional)',taxid:'Tax ID',date:'Date',item:'Item',amt:'Amount',net:'Net amount',vat:'VAT 7%',tot:'Total',
+acc:'Accepted',rev:'To review',pass:'Pass',fail:'Fail',
+r1:'Tax ID passes the 13th-digit checksum',r1w:'The last digit does not match the one computed from the first 12',
+r2:'VAT = 7/107 of the total (within 0.06 baht)',r2w:v=>'Should be '+v+' baht',r2n:'Enter the total',
+r3:'Valid date (Buddhist Era)',r3w:'Format dd/mm/yyyy, year 2568–2570',
+r4:'Line items add up to the total or the net amount',r4w:v=>'Items add up to '+v+' baht',
+itemname:'Item',del:'Remove',
+items:[['Cement, 10 bags'],['PVC pipe, 4 lengths']],
+mh:'October 2026: 78 invoices',mp:'One square is one invoice. Choose a reader to see which invoices were accepted automatically. Every accepted invoice had the correct amounts.',lrd:'Reader',
+opts:['PaddleOCR (CPU, on premises)','Typhoon OCR 1.5 (API)','Typhoon OCR 2 (GPU, on premises)','PaddleOCR + Typhoon API','PaddleOCR + Typhoon on premises','Tesseract (comparison)'],
+lg1:'Accepted',lg2:'To review',lg3:'Document printed "not a tax invoice"',bill:'Invoice',
+st1:(n,p)=>[n+' of 78','accepted automatically ('+p+'%)'],st2:b=>[String(b),'accepted with a wrong amount'],st3:(a,b)=>[a+'–'+b+' min','keying time saved this month (120–180 s per invoice)'],st4:n=>[String(n),'"not a tax invoice" documents let through; a document-title check is needed'],
+useh:'Using it in the company, in four steps',s1h:'Scan',s1:'Scan the month\'s invoices on a flatbed scanner rather than a phone; phone photos pass the rules far less often.',
+s2h:'Read and check',s2:'PaddleOCR reads them on a company computer, optionally with Typhoon OCR. Invoices that pass all four rules go straight into the report.',
+s3h:'Staff review the rest',s3:'Invoices that fail appear on a review sheet with the rule they failed. Staff correct them and assign the construction site.',
+s4h:'Check before filing',s4:'Compare the report with earlier months to catch duplicates, and the accountant signs off before filing.',
+limh:'What the system does not do yet',l1:'It does not check product codes, quantities or the document title, so a document printed "not a tax invoice" can pass. Spot-check these.',
+l2:'Accepted invoices are mostly small: 22–45% of the net value. Most large invoices still go to a person.',l3:'Of 31 real phone photographs, 8 were accepted after image correction.',
+l4:'Results come from one company. Try it before using it elsewhere, and update the date rule when invoice formats change.',
+foot:'This page shows recorded results from the study and does not read new invoices. Real invoices are read by the app on a company computer (RUN_DEMO.bat), which keeps the data in the company.'}};
+let L='th';
+try{const h=location.hash.slice(1);if(h==='en'||h==='th')L=h;}catch(e){}
+const t=k=>T[L][k];
+const fmt=n=>Number.isFinite(n)?n.toLocaleString(L==='th'?'th-TH':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
+const num=s=>{const v=parseFloat(String(s).replace(/,/g,''));return Number.isFinite(v)?v:NaN};
+const PRESETS=[
+ {tid:'0105556123453',dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']},
+ {tid:'0105556123453',dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1501.00','340.00']},
+ {tid:'0105556123463',dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']},
+ {tid:'0105556123453',dt:'15/10/2569',tot:'1840.00',vat:'128.80',am:['1500.00','340.00']}];
+let items=[],preset=0;
+function taxOk(x){x=x.replace(/\D/g,'');if(x.length!==13)return false;let s=0;for(let i=0;i<12;i++)s+=+x[i]*(13-i);return (11-s%11)%10===+x[12]}
+function dateOk(d){const m=d.trim().match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4})$/);if(!m)return false;const[dd,mm,yy]=[+m[1],+m[2],+m[3]];return dd>=1&&dd<=31&&mm>=1&&mm<=12&&yy>=2568&&yy<=2570}
+function sumOk(vals,tot,net){const s=vals.reduce((a,b)=>a+b,0);for(const x of[tot,net])if(Number.isFinite(x)&&Math.abs(s-x)<0.06)return true;for(const x of[tot,net])for(const v of vals)if(Number.isFinite(x)&&Math.abs(s-v-x)<0.06)return true;return false}
+function check(){
+ const tid=$('#tid').value,dt=$('#dt').value,tot=num($('#tot').value),vat=num($('#vat').value);
+ const net=Number.isFinite(tot)&&Number.isFinite(vat)?Math.round((tot-vat)*100)/100:NaN;
+ $('#net').value=Number.isFinite(net)?fmt(net):'';
+ const vals=items.map(r=>num(r[1])).filter(Number.isFinite);
+ const exp=Number.isFinite(tot)?tot*7/107:NaN;
+ const R=[['R1',t('r1'),taxOk(tid),t('r1w')],['R2',t('r2'),Number.isFinite(vat)&&Math.abs(vat-exp)<=0.06,Number.isFinite(exp)?t('r2w')(fmt(exp)):t('r2n')],
+  ['R3',t('r3'),dateOk(dt),t('r3w')],['R4',t('r4'),vals.length>0&&sumOk(vals,tot,net),t('r4w')(fmt(vals.reduce((a,b)=>a+b,0)))]];
+ const ok=R.every(r=>r[2]);
+ $('#slip').innerHTML=`<div class="stamp ${ok?'pass':'fail'} hit">${t(ok?'acc':'rev')}</div>
+ <h3>${t('inv')}</h3><div class="sub">${t('shop')}</div>
+ <div class="meta"><span>${t('taxid')} ${esc(tid||'–')}</span><span>${t('date')} ${esc(dt||'–')}</span></div>
+ <table><thead><tr><th>${t('item')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>
+ ${items.map(r=>`<tr><td>${esc(r[0]||t('itemname'))}</td><td class="n">${fmt(num(r[1]))}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><td>${t('net')}</td><td class="n">${fmt(net)}</td></tr><tr><td>${t('vat')}</td><td class="n">${fmt(vat)}</td></tr><tr><td><b>${t('tot')}</b></td><td class="n"><b>${fmt(tot)}</b></td></tr></tfoot></table>
+ <ul class="rules">${R.map(r=>`<li><b>${r[0]}</b><span>${r[1]}${r[2]?'':`<br><span class="why">${esc(r[3])}</span>`}</span><span class="tag ${r[2]?'pass':'fail'}">${t(r[2]?'pass':'fail')}</span></li>`).join('')}</ul>`;
+ setTimeout(()=>{const s=$('.stamp');if(s)s.classList.remove('hit')},250);
+}
+function drawRows(){
+ $('#rows').innerHTML=items.map((r,i)=>`<tr><td><input aria-label="${t('item')} ${i+1}" data-i2="${i}" data-k="0" value="${esc(r[0])}"></td><td style="width:38%"><input aria-label="${t('amt')} ${i+1}" inputmode="decimal" data-i2="${i}" data-k="1" value="${esc(r[1])}"></td><td style="width:1%"><button type="button" class="x" data-del="${i}">${t('del')}</button></td></tr>`).join('');
+}
+function load(p){preset=p;const d=PRESETS[p];$('#tid').value=d.tid;$('#dt').value=d.dt;$('#tot').value=d.tot;$('#vat').value=d.vat;items=d.am.map((a,i)=>[t('items')[i][0],a]);drawRows();check();
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)))}
+$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#f').addEventListener('input',e=>{const x=e.target;if(x.dataset.i2!==undefined)items[+x.dataset.i2][+x.dataset.k]=x.value;check()});
+$('#f').addEventListener('click',e=>{const x=e.target;if(x.dataset.p!==undefined)load(+x.dataset.p);if(x.dataset.del!==undefined){items.splice(+x.dataset.del,1);drawRows();check()}});
+$('#add').addEventListener('click',()=>{items.push(['','0.00']);drawRows();check()});
+
+/* real decisions for 78 invoices (Q1 scans): one digit per invoice, 0 = review, 2/3 = accepted (3 = amounts correct) */
+const D={M1:'003033330330030300000330003333030000330300003033030300003330030000033001000000',
+M4:'303003330330033330000300003003030030330303013333030330313003130031331130000000',
+M6:'333133330333033330003330331133030013330311033330330330333330330031333331333330',
+M7:'033333330330001333003330301133030033330333030033333333333333031031333001333333'};
+const FL='000004440441004040000040000044000644046444640044400440444044004604444450400400';
+const KEYS=['M4','M6','M7','M4+M6','M4+M7','M1'];
+function month(){
+ const ks=$('#rd').value.split('+');
+ const acc=[],cor=[];
+ for(let i=0;i<78;i++){const a=ks.some(k=>+D[k][i]>=2);acc.push(a);cor.push(!a||ks.some(k=>+D[k][i]>=2&&(+D[k][i]&1)))}
+ const nt=i=>(+FL[i])&1;
+ $('#grid').innerHTML=acc.map((a,i)=>`<div class="t${a?' a':''}${nt(i)?' nt':''}" title="${t('bill')} ${i+1}: ${t(a?'acc':'rev')}">${i+1}</div>`).join('');
+ const n=acc.filter(Boolean).length,bad=acc.filter((a,i)=>a&&!cor[i]).length,ntA=acc.filter((a,i)=>a&&nt(i)).length;
+ const S=[t('st1')(n,Math.round(n/78*100)),t('st2')(bad),t('st3')(n*2,n*3),t('st4')(ntA)];
+ $('#stat').innerHTML=S.map((s,i)=>`<div><div class="fig-n${i===1?' pass':''}">${s[0]}</div>${s[1]}</div>`).join('');
+}
+function apply(){
+ document.documentElement.lang=L;document.title=t('title');
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(typeof v==='string')e.textContent=v});
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
+ const cur=$('#rd').value||'M4+M6';
+ $('#rd').innerHTML=KEYS.map((k,i)=>`<option value="${k}">${t('opts')[i]}</option>`).join('');$('#rd').value=cur;
+ $('#grid').setAttribute('aria-label',t('mh'));
+ const keep=items.map(r=>r[1]);load(preset);if(keep.length===items.length)items.forEach((r,i)=>r[1]=keep[i]);drawRows();check();
+ month();
+}
+document.querySelector('.lang').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;L=l;try{history.replaceState(null,'','#'+l)}catch(x){}apply()});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h==='en'||h==='th')&&h!==L){L=h;apply()}});
+$('#rd').addEventListener('change',month);
+apply();
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ตรวจบิลภาษีซื้อ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
