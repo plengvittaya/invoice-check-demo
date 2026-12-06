@@ -154,6 +154,20 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </ol>
 </div></section>
 
+<section class="band" style="background:var(--panel)"><div class="wrap">
+<h2 data-i="evh"></h2>
+<ul class="limits">
+<li data-i="e1"></li><li data-i="e2"></li><li data-i="e3"></li><li data-i="e4"></li><li data-i="e5"></li>
+</ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 data-i="limh"></h2>
+<ul class="limits">
+<li data-i="l1"></li><li data-i="l2"></li><li data-i="l3"></li><li data-i="l4"></li>
+</ul>
+</div></section>
+
 <footer class="band"><div class="wrap" data-i="foot"></div></footer>
 <script>
 {
@@ -162,7 +176,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const T={
 th:{title:'BillGate: ด่านตรวจบิลภาษีซื้อ',tag:'ด่านตรวจบิลภาษีซื้อ',h1:'บิลที่ผ่านกฎบัญชีครบ 4 ข้อ ยอดเงินถูกทุกใบ',
 intro:'เดโมระบบอ่านใบกำกับภาษีซื้อแล้วตรวจด้วยกฎบัญชี บิลที่ผ่านลงรายงานภาษีซื้อได้เลย บิลที่ไม่ผ่านส่งให้พนักงานตรวจ ตัวเลขด้านล่างมาจากบิลจริงของบริษัท 78 ใบ เดือนตุลาคม 2569',
-f1:'0 ใบ',f1s:'บิลที่ระบบรับแต่ยอดเงินผิด',f2s:'บิลที่รับอัตโนมัติได้ แล้วแต่เครื่องอ่าน',f3:'120–180 วิ',f3s:'เวลาคีย์ต่อใบที่ประหยัดได้',f4s:'แถวในรายงานคีย์มือที่ผิด',
+f1:'0 ใบ',f1s:'บิลที่ระบบรับแต่ยอดเงินผิด',f2s:'บิลที่รับอัตโนมัติได้ แล้วแต่เครื่องอ่าน',f3:'120–180 วิ',f3s:'เวลาคีย์ต่อใบที่ประหยัดได้',f4s:'แถวในรายงานคีย์มือที่ผิด (จาก 191 แถว)',
 tryh:'ลองตรวจบิลหนึ่งใบ',tryp:'แก้ตัวเลขทางซ้ายแล้วดูว่ากฎข้อไหนจับได้ ลองเปลี่ยนยอดรายการ 1 บาท หรือเลขผู้เสียภาษี 1 หลัก',
 p0:'บิลปกติ',p1:'รายการพิมพ์ผิด 1 บาท',p2:'เลขภาษีผิด 1 หลัก',p3:'VAT ไม่ตรง',
 ltid:'เลขประจำตัวผู้เสียภาษีของผู้ขาย (13 หลัก)',ldt:'วันที่ (วว/ดด/ปปปป พ.ศ.)',ltot:'ยอดรวมทั้งสิ้น (บาท)',lvat:'ภาษีมูลค่าเพิ่ม 7% (บาท)',lnet:'มูลค่าก่อน VAT (ระบบคำนวณ)',litems:'รายการสินค้า (จำนวนเงินแต่ละแถว)',add:'เพิ่มรายการ',fict:'ข้อมูลในช่องนี้เป็นบิลสมมติ ไม่ใช่บิลของบริษัท',
@@ -183,12 +197,17 @@ s2h:'ให้ระบบอ่านและตรวจ',s2:'PaddleOCR อ�
 s3h:'พนักงานตรวจที่เหลือ',s3:'บิลที่ไม่ผ่านขึ้นในตารางตรวจ พร้อมบอกว่าไม่ผ่านข้อไหน พนักงานแก้ค่าและใส่ไซต์งาน',
 s4h:'เทียบก่อนยื่น',s4:'เทียบรายงานกับเดือนก่อน ๆ เพื่อหาบิลซ้ำ แล้วนักบัญชีตรวจรับรองก่อนยื่นภาษี',
 limh:'สิ่งที่ระบบยังไม่ทำ',l1:'ไม่ตรวจรหัสสินค้า จำนวน และชื่อเอกสาร เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" ยังหลุดผ่านได้ ควรสุ่มตรวจ',
-l2:'บิลที่รับอัตโนมัติส่วนใหญ่เป็นบิลเล็ก คิดเป็นมูลค่าได้ 22–45% บิลใหญ่ส่วนมากยังต้องให้คนตรวจ',l3:'บิลถ่ายด้วยมือถือจริง 31 ใบ รับได้ 8 ใบหลังปรับภาพ',
+l2:'บิลที่รับอัตโนมัติส่วนใหญ่เป็นบิลเล็ก คิดเป็นมูลค่าได้ 22–45% บิลใหญ่ส่วนมากยังต้องให้คนตรวจ',l3:'ภาพถ่ายมือถือจริง 46 ภาพ เป็นใบกำกับภาษีเต็มรูป 29 ภาพ อีก 17 ภาพเป็นเอกสารอื่น PaddleOCR อ่านยอดเงินถูกทั้ง 29 ภาพ แต่กฎรับได้เพียง 1 ใบ (และใบเสร็จที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" อีก 1 ใบ) หลังปรับภาพรับได้ 8 จาก 29 ใบ Typhoon OCR 2 รับได้ 6 จาก 29 ใบ ไม่มีใบไหนยอดเงินผิด',
+evh:'ผลทดสอบเบื้องหลังตัวเลข',e1:'ทดสอบเครื่องอ่าน 4 แบบ คุณภาพภาพ 4 ระดับ และบิลอีก 2 เดือนที่ไม่ได้ใช้ตั้งกฎ ไม่มีบิลที่ระบบรับแล้วยอดเงินผิดเลย',
+e2:'ถ้าคัดบิลด้วยคะแนนความมั่นใจของเครื่องอ่านแทนกฎ โดยรับจำนวนเท่ากัน จะมีบิลที่ยอดเงินผิดหลุดเข้ามา 23–50%',
+e3:'PaddleOCR อย่างเดียวรับอัตโนมัติได้ราว 45% ของบิลสแกน ใช้คู่กับ Typhoon OCR 2 ได้ 76% บนภาพสแกน และ 63% บนภาพจำลองถ่ายมือถือ',
+e4:'สองเดือนทดสอบ 125 หน้า: PaddleOCR รับ 45 หน้า (42 ใบ) Typhoon OCR 2 รับ 64 หน้า (63 ใบ) ใช้คู่กันรับได้ 77 หน้า โดยรับตรงกันทั้งสองตัว 32 หน้า กฎรุ่นที่ 2 เพิ่มเป็น 47 และ 76 ใบ ยอดเงินถูกทุกใบ',
+e5:'รายงานภาษีซื้อที่คีย์มือมีแถวผิด 4.7% จาก 191 แถว กฎวันที่รับปี พ.ศ. 2568–2570',
 l4:'ผลมาจากบริษัทเดียว ใช้กับบริษัทอื่นควรทดลองก่อน และกฎวันที่ต้องปรับเมื่อรูปแบบบิลเปลี่ยน',
 foot:'หน้านี้แสดงผลที่บันทึกไว้จากการทดลอง ไม่ได้อ่านบิลใหม่ การอ่านบิลจริงใช้แอปบนเครื่องในบริษัท (RUN_DEMO.bat) ซึ่งเก็บข้อมูลไว้ในบริษัท'},
 en:{title:'BillGate: purchase invoice gate',tag:'purchase tax invoice gate',h1:'Invoices that pass all four accounting rules had correct amounts, every one',
 intro:'A demo that reads purchase tax invoices and checks them with accounting rules. Invoices that pass go straight into the purchase-tax report; the rest go to a person. The figures below come from 78 real invoices of the company, October 2026.',
-f1:'0',f1s:'accepted invoices with a wrong amount',f2s:'invoices accepted automatically, by reader',f3:'120–180 s',f3s:'keying time saved per invoice',f4s:'rows wrong in the hand-keyed report',
+f1:'0',f1s:'accepted invoices with a wrong amount',f2s:'invoices accepted automatically, by reader',f3:'120–180 s',f3s:'keying time saved per invoice',f4s:'rows wrong in the hand-keyed report (of 191)',
 tryh:'Check one invoice',tryp:'Change a number on the left and see which rule catches it. Try changing an item by 1 baht, or one digit of the tax ID.',
 p0:'Normal invoice',p1:'Item off by 1 baht',p2:'Tax ID off by one digit',p3:'VAT does not match',
 ltid:'Supplier tax ID (13 digits)',ldt:'Date (dd/mm/yyyy, Buddhist Era)',ltot:'Total (baht)',lvat:'VAT 7% (baht)',lnet:'Net amount (calculated)',litems:'Line items (amount per row)',add:'Add item',fict:'This is a fictional invoice, not one of the company\'s.',
@@ -209,7 +228,12 @@ s2h:'Read and check',s2:'PaddleOCR reads them on a company computer, optionally 
 s3h:'Staff review the rest',s3:'Invoices that fail appear on a review sheet with the rule they failed. Staff correct them and assign the construction site.',
 s4h:'Check before filing',s4:'Compare the report with earlier months to catch duplicates, and the accountant signs off before filing.',
 limh:'What the system does not do yet',l1:'It does not check product codes, quantities or the document title, so a document printed "not a tax invoice" can pass. Spot-check these.',
-l2:'Accepted invoices are mostly small: 22–45% of the net value. Most large invoices still go to a person.',l3:'Of 31 real phone photographs, 8 were accepted after image correction.',
+l2:'Accepted invoices are mostly small: 22–45% of the net value. Most large invoices still go to a person.',l3:'Of 46 real phone photographs, 29 were full tax invoices and 17 other documents. PaddleOCR read the amounts of all 29 invoices correctly, but the rules accepted only one of them (plus one receipt printed "not a tax invoice"); after image correction 8 of 29 were accepted, and 6 of 29 with Typhoon OCR 2. None had a wrong amount.',
+evh:'The tests behind the figures',e1:'Across 4 readers, 4 image-quality levels and two later months not used to set the rules, no accepted invoice had a wrong amount.',
+e2:'Selecting invoices by the reader’s confidence score instead, at the same number accepted, let through 23–50% invoices with wrong amounts.',
+e3:'PaddleOCR alone accepts about 45% of scanned invoices; together with Typhoon OCR 2, 76% of scans and 63% of simulated phone photos.',
+e4:'Two test months, 125 pages: PaddleOCR accepted 45 pages (42 invoices), Typhoon OCR 2 64 pages (63 invoices), either reader 77 pages, both 32. The second rule version raised this to 47 and 76 invoices, all with correct amounts.',
+e5:'4.7% of 191 rows in the hand-keyed purchase-tax report were wrong. The date rule accepts Buddhist Era years 2568–2570.',
 l4:'Results come from one company. Try it before using it elsewhere, and update the date rule when invoice formats change.',
 foot:'This page shows recorded results from the study and does not read new invoices. Real invoices are read by the app on a company computer (RUN_DEMO.bat), which keeps the data in the company.'}};
 let L='th';
@@ -275,7 +299,7 @@ function apply(){
  document.documentElement.lang=L;document.title=t('title');
  document.querySelectorAll('[data-i]').forEach(e=>{const v=t(e.dataset.i);if(typeof v==='string')e.textContent=v});
  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===L)));
- const cur=$('#rd').value||'M4+M6';
+ const cur=$('#rd').value||'M4+M7';
  $('#rd').innerHTML=KEYS.map((k,i)=>`<option value="${k}">${t('opts')[i]}</option>`).join('');$('#rd').value=cur;
  $('#grid').setAttribute('aria-label',t('mh'));
  const keep=items.map(r=>r[1]);load(preset);if(keep.length===items.length)items.forEach((r,i)=>r[1]=keep[i]);drawRows();check();
