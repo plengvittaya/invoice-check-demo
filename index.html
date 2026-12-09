@@ -8,8 +8,8 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a demo for a construction firm's owner and accountant, calm and exact
-   IDEA a Thai tax invoice on carbon paper that gets stamped "รับ" or "ส่งตรวจ" by the four rules
-   PICTURE the live invoice slip with four rule stamps and one large verdict stamp, then the month as 78 slips
+   IDEA a Thai tax invoice on carbon paper that gets stamped "รับ" or "ส่งตรวจ" by the five rules
+   PICTURE the live invoice slip with five rule stamps and one large verdict stamp, then the month as 78 slips
    COLOUR white paper, black ink, stamp blue #1f4fd1 for accepted, stamp red #cf2e2e for review
    TYPE IBM Plex Sans Thai 700 for titles and figures + Sarabun for text
    LAYOUT inputs left, invoice slip right on a laptop; stacked title, slip, inputs on a phone */
@@ -92,7 +92,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <p data-i="intro"></p>
 <div class="figs">
 <div><div class="fig-n" data-i="f1"></div><small data-i="f1s"></small></div>
-<div><div class="fig-n">45–76%</div><small data-i="f2s"></small></div>
+<div><div class="fig-n">42–68%</div><small data-i="f2s"></small></div>
 <div><div class="fig-n" data-i="f3"></div><small data-i="f3s"></small></div>
 <div><div class="fig-n">4.7%</div><small data-i="f4s"></small></div>
 </div>
@@ -108,9 +108,15 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <button type="button" data-p="1" aria-pressed="false" data-i="p1"></button>
 <button type="button" data-p="2" aria-pressed="false" data-i="p2"></button>
 <button type="button" data-p="3" aria-pressed="false" data-i="p3"></button>
+<button type="button" data-p="4" aria-pressed="false" data-i="p4"></button>
 </div>
+<label for="own" data-i="lown"></label>
+<input id="own" inputmode="numeric" maxlength="17">
+<p class="note" data-i="ownn"></p>
 <label for="tid" data-i="ltid"></label>
 <input id="tid" inputmode="numeric" maxlength="17">
+<label for="btid" data-i="lbtid"></label>
+<input id="btid" inputmode="numeric" maxlength="20">
 <div class="row2">
 <div><label for="dt" data-i="ldt"></label><input id="dt"></div>
 <div><label for="tot" data-i="ltot"></label><input id="tot" inputmode="decimal"></div>
@@ -174,11 +180,12 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const T={
-th:{title:'BillGate: ด่านตรวจบิลภาษีซื้อ',tag:'ด่านตรวจบิลภาษีซื้อ',h1:'บิลที่ผ่านกฎบัญชีครบ 4 ข้อ ยอดเงินถูกทุกใบ',
+th:{title:'BillGate: ด่านตรวจบิลภาษีซื้อ',tag:'ด่านตรวจบิลภาษีซื้อ',h1:'บิลที่ผ่านกฎบัญชีครบ 5 ข้อ ยอดเงินถูกทุกใบ',
 intro:'เดโมระบบอ่านใบกำกับภาษีซื้อแล้วตรวจด้วยกฎบัญชี บิลที่ผ่านลงรายงานภาษีซื้อได้เลย บิลที่ไม่ผ่านส่งให้พนักงานตรวจ ตัวเลขด้านล่างมาจากบิลจริงของบริษัท 78 ใบ เดือนตุลาคม 2569',
 f1:'0 ใบ',f1s:'บิลที่ระบบรับแต่ยอดเงินผิด',f2s:'บิลที่รับอัตโนมัติได้ แล้วแต่เครื่องอ่าน',f3:'90–180 วิ',f3s:'เวลาคีย์ต่อใบ ตามที่บริษัทประมาณ (ไม่ได้วัดจริง)',f4s:'แถวในรายงานคีย์มือที่ผิด (จาก 191 แถว)',
-tryh:'ลองตรวจบิลหนึ่งใบ',tryp:'แก้ตัวเลขทางซ้ายแล้วดูว่ากฎข้อไหนจับได้ ลองเปลี่ยนยอดรายการ 1 บาท หรือเลขผู้เสียภาษี 1 หลัก',
-p0:'บิลปกติ',p1:'รายการพิมพ์ผิด 1 บาท',p2:'เลขภาษีผิด 1 หลัก',p3:'VAT ไม่ตรง',
+tryh:'ลองตรวจบิลหนึ่งใบ',tryp:'แก้ตัวเลขทางซ้ายแล้วดูว่ากฎข้อไหนจับได้ ลองเปลี่ยนยอดรายการ 1 บาท เลขผู้เสียภาษี 1 หลัก หรือลบเลขของบริษัทคุณออก',
+p0:'บิลปกติ',p1:'รายการพิมพ์ผิด 1 บาท',p2:'เลขภาษีผิด 1 หลัก',p3:'VAT ไม่ตรง',p4:'บิลออกให้บริษัทอื่น',
+lown:'เลขประจำตัวผู้เสียภาษีของบริษัทคุณ (ผู้ซื้อ)',ownn:'ใส่เลข 13 หลักของบริษัทคุณ ค่าที่ใส่ไว้ให้เป็นเลขสมมติ ถ้าเว้นว่าง กฎข้อ 5 จะไม่ผ่านทุกใบ หน้านี้ไม่เก็บและไม่ส่งเลขนี้ไปที่ใด',lbtid:'เลขผู้เสียภาษีของผู้ซื้อที่พิมพ์บนบิล',buyer:'ผู้ซื้อ',
 ltid:'เลขประจำตัวผู้เสียภาษีของผู้ขาย (13 หลัก)',ldt:'วันที่ (วว/ดด/ปปปป พ.ศ.)',ltot:'ยอดรวมทั้งสิ้น (บาท)',lvat:'ภาษีมูลค่าเพิ่ม 7% (บาท)',lnet:'มูลค่าก่อน VAT (ระบบคำนวณ)',litems:'รายการสินค้า (จำนวนเงินแต่ละแถว)',add:'เพิ่มรายการ',fict:'ข้อมูลในช่องนี้เป็นบิลสมมติ ไม่ใช่บิลของบริษัท',
 inv:'ใบกำกับภาษี',shop:'ร้านวัสดุก่อสร้างตัวอย่าง (สมมติ)',taxid:'เลขผู้เสียภาษี',date:'วันที่',item:'รายการ',amt:'จำนวนเงิน',net:'มูลค่าก่อน VAT',vat:'ภาษีมูลค่าเพิ่ม 7%',tot:'ยอดรวมทั้งสิ้น',
 acc:'รับอัตโนมัติ',rev:'ส่งให้คนตรวจ',pass:'ผ่าน',fail:'ไม่ผ่าน',
@@ -186,30 +193,32 @@ r1:'เลขผู้เสียภาษีผ่าน checksum หลัก
 r2:'VAT = 7/107 ของยอดรวม (ต่างได้ไม่เกิน 0.06 บาท)',r2w:v=>'ควรเป็น '+v+' บาท',r2n:'ใส่ยอดรวม',
 r3:'วันที่ถูกต้อง (พ.ศ.)',r3w:'รูปแบบ วว/ดด/ปปปป ปี 2568–2570',
 r4:'ยอดรายการรวมกัน = ยอดรวม หรือ มูลค่าก่อน VAT',r4w:v=>'ยอดรายการรวม '+v+' บาท',
+r5:'บิลพิมพ์เลขผู้เสียภาษีของบริษัทคุณ (ผู้ซื้อ)',r5w:'ไม่พบเลขของบริษัทคุณบนบิล (ไม่นับช่องว่างและขีด)',r5e:'ยังไม่ได้ใส่เลขของบริษัทคุณ จึงส่งให้คนตรวจทุกใบ',
 itemname:'รายการ',del:'ลบ',
 items:[['ปูนซีเมนต์ 10 ถุง'],['ท่อ PVC 4 เส้น']],
 mh:'เดือนตุลาคม 2569: 78 ใบ',mp:'หนึ่งช่องคือหนึ่งบิล เลือกเครื่องอ่านเพื่อดูว่าระบบรับใบไหนอัตโนมัติ ทุกใบที่รับ ยอดเงินตรงกับบิลจริง',lrd:'เครื่องอ่าน',
 opts:['PaddleOCR (CPU ในเครื่อง)','Typhoon OCR 1.5 (API)','Typhoon OCR 2 (GPU ในเครื่อง)','PaddleOCR + Typhoon API','PaddleOCR + Typhoon ในเครื่อง','Tesseract (เทียบ)'],
 lg1:'รับอัตโนมัติ',lg2:'ส่งให้คนตรวจ',lg3:'เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี"',bill:'บิล',
-st1:(n,p)=>[n+' จาก 78 ใบ','รับอัตโนมัติ ('+p+'%)'],st2:b=>[b+' ใบ','ที่รับแต่ยอดเงินผิด'],st3:(a,b)=>[a+'–'+b+' นาที','เวลาคีย์ที่อาจประหยัดในเดือนนี้ คิดจากที่บริษัทประมาณ 90–180 วินาทีต่อใบ (ไม่ได้วัดจริง)'],st4:n=>[n+' ใบ','เอกสาร "ไม่ใช่ใบกำกับภาษี" ที่หลุดผ่าน ต้องมีขั้นตรวจชื่อเอกสาร'],
+st1:(n,p)=>[n+' จาก 78 ใบ','รับอัตโนมัติ ('+p+'%)'],st2:b=>[b+' ใบ','ที่รับแต่ยอดเงินผิด'],st3:(a,b)=>['ประมาณ '+a+'–'+b+' นาที','เวลาคีย์ที่อาจประหยัดในเดือนนี้ เป็นค่าประมาณจากที่บริษัทประมาณ 90–180 วินาทีต่อใบ (ไม่ได้วัดจริง)'],st4:n=>[n+' ใบ','เอกสาร "ไม่ใช่ใบกำกับภาษี" ที่หลุดผ่าน ต้องมีขั้นตรวจชื่อเอกสาร'],
 useh:'ใช้งานจริงในบริษัท 4 ขั้น',s1h:'สแกนบิล',s1:'สแกนบิลของเดือนด้วยเครื่องสแกน ไม่ถ่ายด้วยมือถือ เพราะภาพจากมือถือผ่านกฎน้อยกว่ามาก',
-s2h:'ให้ระบบอ่านและตรวจ',s2:'PaddleOCR อ่านบนเครื่องในบริษัท จะใช้ Typhoon OCR ช่วยด้วยก็ได้ บิลที่ผ่านกฎครบลงรายงานได้เลย',
+s2h:'ให้ระบบอ่านและตรวจ',s2:'PaddleOCR อ่านบนเครื่องในบริษัท จะใช้ Typhoon OCR ช่วยด้วยก็ได้ บิลที่ผ่านกฎครบ 5 ข้อลงรายงานได้เลย',
 s3h:'พนักงานตรวจที่เหลือ',s3:'บิลที่ไม่ผ่านขึ้นในตารางตรวจ พร้อมบอกว่าไม่ผ่านข้อไหน พนักงานแก้ค่าและใส่ไซต์งาน',
 s4h:'เทียบก่อนยื่น',s4:'เทียบรายงานกับเดือนก่อน ๆ เพื่อหาบิลซ้ำ แล้วนักบัญชีตรวจรับรองก่อนยื่นภาษี',
-limh:'สิ่งที่ระบบยังไม่ทำ',l1:'ไม่ตรวจรหัสสินค้า จำนวน และชื่อเอกสาร เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" ยังหลุดผ่านได้ ควรสุ่มตรวจ',
-l2:'บิลที่รับอัตโนมัติส่วนใหญ่เป็นบิลเล็ก คิดเป็นมูลค่าได้ 22–45% บิลใหญ่ส่วนมากยังต้องให้คนตรวจ',l3:'ภาพถ่ายมือถือจริง 46 ภาพ เป็นใบกำกับภาษีเต็มรูป 29 ภาพ อีก 17 ภาพเป็นเอกสารอื่น PaddleOCR อ่านยอดเงินถูกทั้ง 29 ภาพ แต่กฎรับได้เพียง 1 ใบ (และใบเสร็จที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" อีก 1 ใบ) หลังปรับภาพด้วยขั้นทดลองที่ออกแบบบนภาพชุดเดียวกัน รับได้ 8 จาก 29 ใบ (ผลเชิงสำรวจ) Typhoon OCR 2 รับได้ 6 จาก 29 ใบ ไม่มีใบไหนยอดเงินผิด',
-evh:'ผลทดสอบเบื้องหลังตัวเลข',e1:'ทดสอบเครื่องอ่าน 4 แบบ คุณภาพภาพ 4 ระดับ และบิลอีก 2 เดือนที่ไม่ได้ใช้ตั้งกฎ ไม่มีบิลที่ระบบรับแล้วยอดเงินผิดเลย',
-e2:'ถ้าคัดบิลด้วยคะแนนความมั่นใจของเครื่องอ่านแทนกฎ โดยรับจำนวนเท่ากัน จะมีบิลที่ยอดเงินผิดหลุดเข้ามา 23–50%',
-e3:'PaddleOCR อย่างเดียวรับอัตโนมัติได้ราว 45% ของบิลสแกน ในการวิเคราะห์เชิงสำรวจ ถ้ารับเมื่อเครื่องอ่านตัวใดตัวหนึ่งผ่านกฎ ใช้คู่กับ Typhoon OCR 2 ได้ 76% ของบิลบนภาพสแกน และ 63% บนภาพจำลองถ่ายมือถือ (นับเป็นใบ ในเดือนที่ใช้พัฒนา)',
-e4:'สองเดือนทดสอบ 125 หน้า: PaddleOCR รับ 45 หน้า (42 ใบ) Typhoon OCR 2 รับ 64 หน้า (63 ใบ) ใช้คู่กันรับได้ 77 หน้า โดยรับตรงกันทั้งสองตัว 32 หน้า กฎรุ่นที่ 2 เพิ่มเป็น 47 และ 76 ใบ ยอดเงินถูกทุกใบ',
-e5:'รายงานภาษีซื้อที่คีย์มือมีแถวผิด 4.7% จาก 191 แถว กฎวันที่รับปี พ.ศ. 2568–2570',
+limh:'สิ่งที่ระบบยังไม่ทำ',l1:'ไม่ตรวจรหัสสินค้า จำนวน และชื่อเอกสาร เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" ยังหลุดผ่านได้ (เอกสารเหล่านี้พิมพ์เลขผู้ซื้อด้วย กฎข้อ 5 จึงจับไม่ได้) ควรสุ่มตรวจ',
+l2:'บิลที่รับอัตโนมัติส่วนใหญ่เป็นบิลเล็ก คิดเป็นมูลค่าได้ 22–45% บิลใหญ่ส่วนมากยังต้องให้คนตรวจ',l3:'ภาพถ่ายมือถือจริง 46 ภาพ เป็นใบกำกับภาษีเต็มรูป 29 ภาพ อีก 17 ภาพเป็นเอกสารอื่น PaddleOCR อ่านยอดเงินถูกทั้ง 29 ภาพ แต่กฎรับได้เพียง 1 ใบ (และใบเสร็จที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" อีก 1 ใบ) หลังปรับภาพด้วยขั้นทดลองที่ออกแบบบนภาพชุดเดียวกัน รับได้ 7 จาก 29 ใบ (ผลเชิงสำรวจ) Typhoon OCR 2 รับได้ 4 จาก 29 ใบ ไม่มีใบไหนยอดเงินผิด',
+evh:'ผลทดสอบเบื้องหลังตัวเลข',e1:'ทดสอบเครื่องอ่าน 4 แบบ คุณภาพภาพ 4 ระดับ และบิลอีก 2 เดือน ไม่มีบิลที่ระบบรับแล้วยอดเงินผิดเลย',
+e2:'ถ้าคัดบิลด้วยคะแนนความมั่นใจของเครื่องอ่านแทนกฎ โดยรับจำนวนเท่ากัน จะมีบิลที่ยอดเงินผิดหลุดเข้ามา 21–50%',
+e3:'PaddleOCR อย่างเดียวรับอัตโนมัติได้ราว 42% ของบิลสแกน ในการวิเคราะห์เชิงสำรวจ ถ้ารับเมื่อเครื่องอ่านตัวใดตัวหนึ่งผ่านกฎ ใช้คู่กับ Typhoon OCR 2 ได้ 68% ของบิลบนภาพสแกน และ 58% บนภาพจำลองถ่ายมือถือ (นับเป็นใบ ในเดือนที่ใช้พัฒนา) เวลาคีย์ที่อาจประหยัดเป็นค่าประมาณ ราว 50–100 นาทีต่อเดือนเมื่อใช้ PaddleOCR อย่างเดียว และ 1.3–2.7 ชั่วโมงเมื่อใช้คู่กัน',
+e4:'บิลอีก 2 เดือน 125 หน้า: PaddleOCR รับ 42 หน้า (41 ใบ) Typhoon OCR 2 รับ 61 หน้า (60 ใบ) ใช้คู่กันรับได้ 73 หน้า โดยรับตรงกันทั้งสองตัว 30 หน้า กฎรุ่นที่ 2 เพิ่มเป็น 46 และ 73 ใบ ยอดเงินถูกทุกใบ ช่วงวันที่และกฎข้อ 5 ตั้งหลังจากเห็นบิลสองเดือนนี้แล้ว จึงไม่ใช่การทดสอบที่เป็นอิสระ',
+e5:'รายงานภาษีซื้อที่คีย์มือมีแถวผิด 4.7% จาก 191 แถว กฎวันที่รับปี พ.ศ. 2568–2570 กฎข้อ 5 ใช้หลักตามประมวลรัษฎากร มาตรา 86/4 ที่ใบกำกับภาษีต้องมีเลขผู้เสียภาษีของผู้ซื้อ',
 l4:'ผลมาจากบริษัทเดียว ใช้กับบริษัทอื่นควรทดลองก่อน และกฎวันที่ต้องปรับเมื่อรูปแบบบิลเปลี่ยน',
 foot:'หน้านี้แสดงผลที่บันทึกไว้จากการทดลอง ไม่ได้อ่านบิลใหม่ การอ่านบิลจริงใช้แอปบนเครื่องในบริษัท (RUN_DEMO.bat) ซึ่งเก็บข้อมูลไว้ในบริษัท'},
-en:{title:'BillGate: purchase invoice gate',tag:'purchase tax invoice gate',h1:'Invoices that pass all four accounting rules had correct amounts, every one',
+en:{title:'BillGate: purchase invoice gate',tag:'purchase tax invoice gate',h1:'Invoices that pass all five accounting rules had correct amounts, every one',
 intro:'A demo that reads purchase tax invoices and checks them with accounting rules. Invoices that pass go straight into the purchase-tax report; the rest go to a person. The figures below come from 78 real invoices of the company, October 2026.',
 f1:'0',f1s:'accepted invoices with a wrong amount',f2s:'invoices accepted automatically, by reader',f3:'90–180 s',f3s:'keying time per invoice, company estimate (not measured)',f4s:'rows wrong in the hand-keyed report (of 191)',
-tryh:'Check one invoice',tryp:'Change a number on the left and see which rule catches it. Try changing an item by 1 baht, or one digit of the tax ID.',
-p0:'Normal invoice',p1:'Item off by 1 baht',p2:'Tax ID off by one digit',p3:'VAT does not match',
+tryh:'Check one invoice',tryp:'Change a number on the left and see which rule catches it. Try changing an item by 1 baht, one digit of the tax ID, or clearing your company\'s tax ID.',
+p0:'Normal invoice',p1:'Item off by 1 baht',p2:'Tax ID off by one digit',p3:'VAT does not match',p4:'Issued to another buyer',
+lown:'Your company\'s tax ID (the buyer)',ownn:'Enter your company\'s 13 digits; the value filled in is fictional. If it is empty, rule 5 fails for every invoice. This page does not store or send it anywhere.',lbtid:'Buyer tax ID printed on the invoice',buyer:'Buyer',
 ltid:'Supplier tax ID (13 digits)',ldt:'Date (dd/mm/yyyy, Buddhist Era)',ltot:'Total (baht)',lvat:'VAT 7% (baht)',lnet:'Net amount (calculated)',litems:'Line items (amount per row)',add:'Add item',fict:'This is a fictional invoice, not one of the company\'s.',
 inv:'Tax invoice',shop:'Example building-supply shop (fictional)',taxid:'Tax ID',date:'Date',item:'Item',amt:'Amount',net:'Net amount',vat:'VAT 7%',tot:'Total',
 acc:'Accepted',rev:'To review',pass:'Pass',fail:'Fail',
@@ -217,23 +226,24 @@ r1:'Tax ID passes the 13th-digit checksum',r1w:'The last digit does not match th
 r2:'VAT = 7/107 of the total (within 0.06 baht)',r2w:v=>'Should be '+v+' baht',r2n:'Enter the total',
 r3:'Valid date (Buddhist Era)',r3w:'Format dd/mm/yyyy, year 2568–2570',
 r4:'Line items add up to the total or the net amount',r4w:v=>'Items add up to '+v+' baht',
+r5:'The invoice prints your company\'s (the buyer\'s) tax ID',r5w:'Your company\'s tax ID is not on the invoice (spaces and dashes ignored)',r5e:'Your company\'s tax ID is not set, so every invoice goes to review',
 itemname:'Item',del:'Remove',
 items:[['Cement, 10 bags'],['PVC pipe, 4 lengths']],
 mh:'October 2026: 78 invoices',mp:'One square is one invoice. Choose a reader to see which invoices were accepted automatically. Every accepted invoice had the correct amounts.',lrd:'Reader',
 opts:['PaddleOCR (CPU, on premises)','Typhoon OCR 1.5 (API)','Typhoon OCR 2 (GPU, on premises)','PaddleOCR + Typhoon API','PaddleOCR + Typhoon on premises','Tesseract (comparison)'],
 lg1:'Accepted',lg2:'To review',lg3:'Document printed "not a tax invoice"',bill:'Invoice',
-st1:(n,p)=>[n+' of 78','accepted automatically ('+p+'%)'],st2:b=>[String(b),'accepted with a wrong amount'],st3:(a,b)=>[a+'–'+b+' min','possible keying time saved this month, from the company estimate of 90–180 s per invoice (not measured)'],st4:n=>[String(n),'"not a tax invoice" documents let through; a document-title check is needed'],
+st1:(n,p)=>[n+' of 78','accepted automatically ('+p+'%)'],st2:b=>[String(b),'accepted with a wrong amount'],st3:(a,b)=>['about '+a+'–'+b+' min','possible keying time saved this month, an estimate from the company\'s figure of 90–180 s per invoice (not measured)'],st4:n=>[String(n),'"not a tax invoice" documents let through; a document-title check is needed'],
 useh:'Using it in the company, in four steps',s1h:'Scan',s1:'Scan the month\'s invoices on a flatbed scanner rather than a phone; phone photos pass the rules far less often.',
-s2h:'Read and check',s2:'PaddleOCR reads them on a company computer, optionally with Typhoon OCR. Invoices that pass all four rules go straight into the report.',
+s2h:'Read and check',s2:'PaddleOCR reads them on a company computer, optionally with Typhoon OCR. Invoices that pass all five rules go straight into the report.',
 s3h:'Staff review the rest',s3:'Invoices that fail appear on a review sheet with the rule they failed. Staff correct them and assign the construction site.',
 s4h:'Check before filing',s4:'Compare the report with earlier months to catch duplicates, and the accountant signs off before filing.',
-limh:'What the system does not do yet',l1:'It does not check product codes, quantities or the document title, so a document printed "not a tax invoice" can pass. Spot-check these.',
-l2:'Accepted invoices are mostly small: 22–45% of the net value. Most large invoices still go to a person.',l3:'Of 46 real phone photographs, 29 were full tax invoices and 17 other documents. PaddleOCR read the amounts of all 29 invoices correctly, but the rules accepted only one of them (plus one receipt printed "not a tax invoice"); after an exploratory correction step designed on the same photographs, 8 of 29 were accepted, and 6 of 29 with Typhoon OCR 2. None had a wrong amount.',
-evh:'The tests behind the figures',e1:'Across 4 readers, 4 image-quality levels and two later months not used to set the rules, no accepted invoice had a wrong amount.',
-e2:'Selecting invoices by the reader’s confidence score instead, at the same number accepted, let through 23–50% invoices with wrong amounts.',
-e3:'PaddleOCR alone accepts about 45% of scanned invoices. In an exploratory union analysis (accept when either reader passes the rules), adding Typhoon OCR 2 accepted 76% of development-month invoices on scans and 63% on simulated phone photos.',
-e4:'Two test months, 125 pages: PaddleOCR accepted 45 pages (42 invoices), Typhoon OCR 2 64 pages (63 invoices), either reader 77 pages, both 32. The second rule version raised this to 47 and 76 invoices, all with correct amounts.',
-e5:'4.7% of 191 rows in the hand-keyed purchase-tax report were wrong. The date rule accepts Buddhist Era years 2568–2570.',
+limh:'What the system does not do yet',l1:'It does not check product codes, quantities or the document title, so a document printed "not a tax invoice" can pass (such documents also print the buyer\'s tax ID, so rule 5 does not catch them). Spot-check these.',
+l2:'Accepted invoices are mostly small: 22–45% of the net value. Most large invoices still go to a person.',l3:'Of 46 real phone photographs, 29 were full tax invoices and 17 other documents. PaddleOCR read the amounts of all 29 invoices correctly, but the rules accepted only one of them (plus one receipt printed "not a tax invoice"); after an exploratory correction step designed on the same photographs, 7 of 29 were accepted, and 4 of 29 with Typhoon OCR 2. None had a wrong amount.',
+evh:'The tests behind the figures',e1:'Across 4 readers, 4 image-quality levels and two further months, no accepted invoice had a wrong amount.',
+e2:'Selecting invoices by the reader’s confidence score instead, at the same number accepted, let through 21–50% invoices with wrong amounts.',
+e3:'PaddleOCR alone accepts about 42% of scanned invoices. In an exploratory union analysis (accept when either reader passes the rules), adding Typhoon OCR 2 accepted 68% of development-month invoices on scans and 58% on simulated phone photos. The keying time this could save is an estimate: about 50–100 min a month with PaddleOCR alone and 1.3–2.7 h with both.',
+e4:'Two further months, 125 pages: PaddleOCR accepted 42 pages (41 invoices), Typhoon OCR 2 61 pages (60 invoices), either reader 73 pages, both 30. The second rule version raised this to 46 and 73 invoices, all with correct amounts. The date window and rule 5 were set after these months had been seen, so they are not an independent test.',
+e5:'4.7% of 191 rows in the hand-keyed purchase-tax report were wrong. The date rule accepts Buddhist Era years 2568–2570. Rule 5 follows Revenue Code section 86/4: a tax invoice must show the buyer\'s tax ID.',
 l4:'Results come from one company. Try it before using it elsewhere, and update the date rule when invoice formats change.',
 foot:'This page shows recorded results from the study and does not read new invoices. Real invoices are read by the app on a company computer (RUN_DEMO.bat), which keeps the data in the company.'}};
 let L='th';
@@ -241,27 +251,34 @@ try{const h=location.hash.slice(1);if(h==='en'||h==='th')L=h;}catch(e){}
 const t=k=>T[L][k];
 const fmt=n=>Number.isFinite(n)?n.toLocaleString(L==='th'?'th-TH':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'–';
 const num=s=>{const v=parseFloat(String(s).replace(/,/g,''));return Number.isFinite(v)?v:NaN};
+/* fictional IDs only: the demo company (DEMO_BUYER) and suppliers are made up; the real buyer ID is never in this page */
+const DEMO_BUYER='0575566987619',OTHER_BUYER='0-1055-55999-90-8',BUYER_PRINTED='0-5755-66987-61-9';
 const PRESETS=[
- {tid:'0105556123453',dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']},
- {tid:'0105556123453',dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1501.00','340.00']},
- {tid:'0105556123463',dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']},
- {tid:'0105556123453',dt:'15/10/2569',tot:'1840.00',vat:'128.80',am:['1500.00','340.00']}];
+ {tid:'0105556123453',b:BUYER_PRINTED,dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']},
+ {tid:'0105556123453',b:BUYER_PRINTED,dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1501.00','340.00']},
+ {tid:'0105556123463',b:BUYER_PRINTED,dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']},
+ {tid:'0105556123453',b:BUYER_PRINTED,dt:'15/10/2569',tot:'1840.00',vat:'128.80',am:['1500.00','340.00']},
+ {tid:'0105556123453',b:OTHER_BUYER,dt:'15/10/2569',tot:'1840.00',vat:'120.37',am:['1500.00','340.00']}];
+const TD=s=>String(s).replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-0x0E50));
+/* R5 as in rules.py: the buyer ID must appear on the page after spaces, tabs and dashes are removed; no ID set = fail closed */
+function buyerOk(printed,own){own=TD(own).replace(/[ \t\-]/g,'');if(!/^\d{13}$/.test(own))return false;return TD(printed).replace(/[ \t\-]/g,'').includes(own)}
 let items=[],preset=0;
-function taxOk(x){x=x.replace(/\D/g,'');if(x.length!==13)return false;let s=0;for(let i=0;i<12;i++)s+=+x[i]*(13-i);return (11-s%11)%10===+x[12]}
+function taxOk(x){x=TD(x).replace(/\D/g,'');if(x.length!==13)return false;let s=0;for(let i=0;i<12;i++)s+=+x[i]*(13-i);return (11-s%11)%10===+x[12]}
 function dateOk(d){const m=d.trim().match(/^(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(\d{4})$/);if(!m)return false;const[dd,mm,yy]=[+m[1],+m[2],+m[3]];return dd>=1&&dd<=31&&mm>=1&&mm<=12&&yy>=2568&&yy<=2570}
 function sumOk(vals,tot,net){const s=vals.reduce((a,b)=>a+b,0);for(const x of[tot,net])if(Number.isFinite(x)&&Math.abs(s-x)<0.06)return true;for(const x of[tot,net])for(const v of vals)if(Number.isFinite(x)&&Math.abs(s-v-x)<0.06)return true;return false}
 function check(){
- const tid=$('#tid').value,dt=$('#dt').value,tot=num($('#tot').value),vat=num($('#vat').value);
+ const tid=$('#tid').value,btid=$('#btid').value,own=$('#own').value,dt=$('#dt').value,tot=num($('#tot').value),vat=num($('#vat').value);
  const net=Number.isFinite(tot)&&Number.isFinite(vat)?Math.round((tot-vat)*100)/100:NaN;
  $('#net').value=Number.isFinite(net)?fmt(net):'';
  const vals=items.map(r=>num(r[1])).filter(Number.isFinite);
  const exp=Number.isFinite(tot)?tot*7/107:NaN;
  const R=[['R1',t('r1'),taxOk(tid),t('r1w')],['R2',t('r2'),Number.isFinite(vat)&&Math.abs(vat-exp)<=0.06,Number.isFinite(exp)?t('r2w')(fmt(exp)):t('r2n')],
-  ['R3',t('r3'),dateOk(dt),t('r3w')],['R4',t('r4'),vals.length>0&&sumOk(vals,tot,net),t('r4w')(fmt(vals.reduce((a,b)=>a+b,0)))]];
+  ['R3',t('r3'),dateOk(dt),t('r3w')],['R4',t('r4'),vals.length>0&&sumOk(vals,tot,net),t('r4w')(fmt(vals.reduce((a,b)=>a+b,0)))],
+  ['R5',t('r5'),buyerOk(btid,own),own.trim()?t('r5w'):t('r5e')]];
  const ok=R.every(r=>r[2]);
  $('#slip').innerHTML=`<div class="stamp ${ok?'pass':'fail'} hit">${t(ok?'acc':'rev')}</div>
  <h3>${t('inv')}</h3><div class="sub">${t('shop')}</div>
- <div class="meta"><span>${t('taxid')} ${esc(tid||'–')}</span><span>${t('date')} ${esc(dt||'–')}</span></div>
+ <div class="meta"><span>${t('taxid')} ${esc(tid||'–')}</span><span>${t('date')} ${esc(dt||'–')}</span><span>${t('buyer')} ${t('taxid')} ${esc(btid||'–')}</span></div>
  <table><thead><tr><th>${t('item')}</th><th class="n">${t('amt')}</th></tr></thead><tbody>
  ${items.map(r=>`<tr><td>${esc(r[0]||t('itemname'))}</td><td class="n">${fmt(num(r[1]))}</td></tr>`).join('')}</tbody>
  <tfoot><tr><td>${t('net')}</td><td class="n">${fmt(net)}</td></tr><tr><td>${t('vat')}</td><td class="n">${fmt(vat)}</td></tr><tr><td><b>${t('tot')}</b></td><td class="n"><b>${fmt(tot)}</b></td></tr></tfoot></table>
@@ -271,18 +288,18 @@ function check(){
 function drawRows(){
  $('#rows').innerHTML=items.map((r,i)=>`<tr><td><input aria-label="${t('item')} ${i+1}" data-i2="${i}" data-k="0" value="${esc(r[0])}"></td><td style="width:38%"><input aria-label="${t('amt')} ${i+1}" inputmode="decimal" data-i2="${i}" data-k="1" value="${esc(r[1])}"></td><td style="width:1%"><button type="button" class="x" data-del="${i}">${t('del')}</button></td></tr>`).join('');
 }
-function load(p){preset=p;const d=PRESETS[p];$('#tid').value=d.tid;$('#dt').value=d.dt;$('#tot').value=d.tot;$('#vat').value=d.vat;items=d.am.map((a,i)=>[t('items')[i][0],a]);drawRows();check();
+function load(p){preset=p;const d=PRESETS[p];$('#tid').value=d.tid;$('#btid').value=d.b;$('#dt').value=d.dt;$('#tot').value=d.tot;$('#vat').value=d.vat;items=d.am.map((a,i)=>[t('items')[i][0],a]);drawRows();check();
  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===p)))}
 $('#f').addEventListener('submit',e=>e.preventDefault());
 $('#f').addEventListener('input',e=>{const x=e.target;if(x.dataset.i2!==undefined)items[+x.dataset.i2][+x.dataset.k]=x.value;check()});
 $('#f').addEventListener('click',e=>{const x=e.target;if(x.dataset.p!==undefined)load(+x.dataset.p);if(x.dataset.del!==undefined){items.splice(+x.dataset.del,1);drawRows();check()}});
 $('#add').addEventListener('click',()=>{items.push(['','0.00']);drawRows();check()});
 
-/* real decisions for 78 invoices (Q1 scans): one digit per invoice, 0 = review, 2/3 = accepted (3 = amounts correct) */
-const D={M1:'003033330330030300000330003333030000330300003033030300003330030000033001000000',
-M4:'303003330330033330000300003003030030330303013333030330313003130031331130000000',
-M6:'333133330333033330003330331133030013330311033330330330333330330031333331333330',
-M7:'033333330330001333003330301133030033330333030033333333333333031031333001333333'};
+/* real G2 (R1–R5) decisions for 78 invoices (Q1 scans): one digit per invoice, 0 = review, 2/3 = accepted (3 = amounts correct) */
+const D={M1:'003033330330030300000330003333030000330300001033010300003330030000033001000000',
+M4:'303003330330033330000300003003030030330303013133030330313001130031331130000000',
+M6:'333133330333033330003330331133030013330311033330330330333330330031333331333130',
+M7:'033133330330001333003330301133030033330333030033133333333331011031333001333131'};
 const FL='000004440441004040000040000044000644046444640044400440444044004604444450400400';
 const KEYS=['M4','M6','M7','M4+M6','M4+M7','M1'];
 function month(){
@@ -308,6 +325,7 @@ function apply(){
 document.querySelector('.lang').addEventListener('click',e=>{const l=e.target.dataset.l;if(!l)return;L=l;try{history.replaceState(null,'','#'+l)}catch(x){}apply()});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h==='en'||h==='th')&&h!==L){L=h;apply()}});
 $('#rd').addEventListener('change',month);
+$('#own').value=DEMO_BUYER;
 apply();
 }
 </script>
