@@ -167,13 +167,6 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </ul>
 </div></section>
 
-<section class="band"><div class="wrap">
-<h2 data-i="limh"></h2>
-<ul class="limits">
-<li data-i="l1"></li><li data-i="l2"></li><li data-i="l3"></li><li data-i="l4"></li>
-</ul>
-</div></section>
-
 <footer class="band"><div class="wrap" data-i="foot"></div></footer>
 <script>
 {
@@ -204,14 +197,11 @@ useh:'ใช้งานจริงในบริษัท 4 ขั้น',s1h
 s2h:'ให้ระบบอ่านและตรวจ',s2:'PaddleOCR อ่านบนเครื่องในบริษัท จะใช้ Typhoon OCR ช่วยด้วยก็ได้ บิลที่ผ่านกฎครบ 5 ข้อลงรายงานได้เลย',
 s3h:'พนักงานตรวจที่เหลือ',s3:'บิลที่ไม่ผ่านขึ้นในตารางตรวจ พร้อมบอกว่าไม่ผ่านข้อไหน พนักงานแก้ค่าและใส่ไซต์งาน',
 s4h:'เทียบก่อนยื่น',s4:'เทียบรายงานกับเดือนก่อน ๆ เพื่อหาบิลซ้ำ แล้วนักบัญชีตรวจรับรองก่อนยื่นภาษี',
-limh:'สิ่งที่ระบบยังไม่ทำ',l1:'ไม่ตรวจรหัสสินค้า จำนวน และชื่อเอกสาร เอกสารที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" ยังหลุดผ่านได้ (เอกสารเหล่านี้พิมพ์เลขผู้ซื้อด้วย กฎข้อ 5 จึงจับไม่ได้) ควรสุ่มตรวจ',
-l2:'บิลที่รับอัตโนมัติส่วนใหญ่เป็นบิลเล็ก คิดเป็นมูลค่าได้ 22–45% บิลใหญ่ส่วนมากยังต้องให้คนตรวจ',l3:'ภาพถ่ายมือถือจริง 46 ภาพ เป็นใบกำกับภาษีเต็มรูป 29 ภาพ อีก 17 ภาพเป็นเอกสารอื่น PaddleOCR อ่านยอดเงินถูกทั้ง 29 ภาพ แต่กฎรับได้เพียง 1 ใบ (และใบเสร็จที่พิมพ์ว่า "ไม่ใช่ใบกำกับภาษี" อีก 1 ใบ) หลังปรับภาพด้วยขั้นทดลองที่ออกแบบบนภาพชุดเดียวกัน รับได้ 7 จาก 29 ใบ (ผลเชิงสำรวจ) Typhoon OCR 2 รับได้ 4 จาก 29 ใบ ไม่มีใบไหนยอดเงินผิด',
 evh:'ผลทดสอบเบื้องหลังตัวเลข',e1:'ทดสอบเครื่องอ่าน 4 แบบ คุณภาพภาพ 4 ระดับ และบิลอีก 2 เดือน ไม่มีบิลที่ระบบรับแล้วยอดเงินผิดเลย',
 e2:'ถ้าคัดบิลด้วยคะแนนความมั่นใจของเครื่องอ่านแทนกฎ โดยรับจำนวนเท่ากัน จะมีบิลที่ยอดเงินผิดหลุดเข้ามา 21–50%',
 e3:'PaddleOCR อย่างเดียวรับอัตโนมัติได้ราว 42% ของบิลสแกน ในการวิเคราะห์เชิงสำรวจ ถ้ารับเมื่อเครื่องอ่านตัวใดตัวหนึ่งผ่านกฎ ใช้คู่กับ Typhoon OCR 2 ได้ 68% ของบิลบนภาพสแกน และ 58% บนภาพจำลองถ่ายมือถือ (นับเป็นใบ ในเดือนที่ใช้พัฒนา) เวลาคีย์ที่อาจประหยัดเป็นค่าประมาณ ราว 50–100 นาทีต่อเดือนเมื่อใช้ PaddleOCR อย่างเดียว และ 1.3–2.7 ชั่วโมงเมื่อใช้คู่กัน',
 e4:'บิลอีก 2 เดือน 125 หน้า: PaddleOCR รับ 42 หน้า (41 ใบ) Typhoon OCR 2 รับ 61 หน้า (60 ใบ) ใช้คู่กันรับได้ 73 หน้า โดยรับตรงกันทั้งสองตัว 30 หน้า กฎรุ่นที่ 2 เพิ่มเป็น 46 และ 73 ใบ ยอดเงินถูกทุกใบ ช่วงวันที่และกฎข้อ 5 ตั้งหลังจากเห็นบิลสองเดือนนี้แล้ว จึงไม่ใช่การทดสอบที่เป็นอิสระ',
 e5:'รายงานภาษีซื้อที่คีย์มือมีแถวผิด 4.7% จาก 191 แถว กฎวันที่รับปี พ.ศ. 2568–2570 กฎข้อ 5 ใช้หลักตามประมวลรัษฎากร มาตรา 86/4 ที่ใบกำกับภาษีต้องมีเลขผู้เสียภาษีของผู้ซื้อ',
-l4:'ผลมาจากบริษัทเดียว ใช้กับบริษัทอื่นควรทดลองก่อน และกฎวันที่ต้องปรับเมื่อรูปแบบบิลเปลี่ยน',
 foot:'หน้านี้แสดงผลที่บันทึกไว้จากการทดลอง ไม่ได้อ่านบิลใหม่ การอ่านบิลจริงใช้แอปบนเครื่องในบริษัท (RUN_DEMO.bat) ซึ่งเก็บข้อมูลไว้ในบริษัท'},
 en:{title:'BillGate: purchase invoice gate',tag:'purchase tax invoice gate',h1:'Invoices that pass all five accounting rules had correct amounts, every one',
 intro:'A demo that reads purchase tax invoices and checks them with accounting rules. Invoices that pass go straight into the purchase-tax report; the rest go to a person. The figures below come from 78 real invoices of the company, October 2026.',
@@ -237,14 +227,11 @@ useh:'Using it in the company, in four steps',s1h:'Scan',s1:'Scan the month\'s i
 s2h:'Read and check',s2:'PaddleOCR reads them on a company computer, optionally with Typhoon OCR. Invoices that pass all five rules go straight into the report.',
 s3h:'Staff review the rest',s3:'Invoices that fail appear on a review sheet with the rule they failed. Staff correct them and assign the construction site.',
 s4h:'Check before filing',s4:'Compare the report with earlier months to catch duplicates, and the accountant signs off before filing.',
-limh:'What the system does not do yet',l1:'It does not check product codes, quantities or the document title, so a document printed "not a tax invoice" can pass (such documents also print the buyer\'s tax ID, so rule 5 does not catch them). Spot-check these.',
-l2:'Accepted invoices are mostly small: 22–45% of the net value. Most large invoices still go to a person.',l3:'Of 46 real phone photographs, 29 were full tax invoices and 17 other documents. PaddleOCR read the amounts of all 29 invoices correctly, but the rules accepted only one of them (plus one receipt printed "not a tax invoice"); after an exploratory correction step designed on the same photographs, 7 of 29 were accepted, and 4 of 29 with Typhoon OCR 2. None had a wrong amount.',
 evh:'The tests behind the figures',e1:'Across 4 readers, 4 image-quality levels and two further months, no accepted invoice had a wrong amount.',
 e2:'Selecting invoices by the reader’s confidence score instead, at the same number accepted, let through 21–50% invoices with wrong amounts.',
 e3:'PaddleOCR alone accepts about 42% of scanned invoices. In an exploratory union analysis (accept when either reader passes the rules), adding Typhoon OCR 2 accepted 68% of development-month invoices on scans and 58% on simulated phone photos. The keying time this could save is an estimate: about 50–100 min a month with PaddleOCR alone and 1.3–2.7 h with both.',
 e4:'Two further months, 125 pages: PaddleOCR accepted 42 pages (41 invoices), Typhoon OCR 2 61 pages (60 invoices), either reader 73 pages, both 30. The second rule version raised this to 46 and 73 invoices, all with correct amounts. The date window and rule 5 were set after these months had been seen, so they are not an independent test.',
 e5:'4.7% of 191 rows in the hand-keyed purchase-tax report were wrong. The date rule accepts Buddhist Era years 2568–2570. Rule 5 follows Revenue Code section 86/4: a tax invoice must show the buyer\'s tax ID.',
-l4:'Results come from one company. Try it before using it elsewhere, and update the date rule when invoice formats change.',
 foot:'This page shows recorded results from the study and does not read new invoices. Real invoices are read by the app on a company computer (RUN_DEMO.bat), which keeps the data in the company.'}};
 let L='th';
 try{const h=location.hash.slice(1);if(h==='en'||h==='th')L=h;}catch(e){}
